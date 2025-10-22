@@ -1,0 +1,220 @@
+src/
+ ├── Empleado.java
+ ├── Desarrollador.java
+ ├── Gerente.java
+ ├── Empresa.java
+ └── Main.java
+
+### **Ejercicio 1 – Encapsulamiento (2 puntos)** Empleado.java
+
+Cree la clase `Empleado` con los siguientes atributos privados:
+
+- `nombre` (String)
+- `sueldo` (double)
+
+Incluya:
+
+- Un **constructor** que reciba ambos atributos.
+- Los **métodos getter y setter** correspondientes.
+- Un método público `mostrarDatos()` que devuelva un texto como:
+    
+    > "Empleado: [nombre] – Sueldo: [sueldo]"
+
+public class Empleado {
+    private String nombre;
+    private double sueldo;
+
+    public Empleado(String nombre, double sueldo) {
+        this.nombre = nombre;
+        this.sueldo = sueldo;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public double getSueldo() {
+        return sueldo;
+    }
+
+    public void setSueldo(double sueldo) {
+        this.sueldo = sueldo;
+    }
+
+    public String mostrarDatos() {
+        return "Empleado: " + nombre + " – Sueldo: " + sueldo;
+    }
+}
+
+### **Ejercicio 2 – Herencia (2 puntos)** Desarrollador.java
+
+Cree las clases hijas:
+
+- `Desarrollador`, que herede de `Empleado` y tenga el atributo `lenguaje` (String).
+- `Gerente`, que herede de `Empleado` y tenga el atributo `departamento` (String).
+
+Ambas clases deben:
+
+- Tener un constructor adecuado.
+- Redefinir el método `mostrarDatos()`:
+    - Desarrollador → "Desarrollador [nombre], lenguaje: [lenguaje], sueldo: [sueldo]"
+    - Gerente → "Gerente [nombre], departamento: [departamento], sueldo: [sueldo]"
+
+public class Desarrollador extends Empleado {
+    private String lenguaje;
+
+    public Desarrollador(String nombre, double sueldo, String lenguaje) {
+        super(nombre, sueldo);
+        this.lenguaje = lenguaje;
+    }
+
+    public String getLenguaje() {
+        return lenguaje;
+    }
+
+    public void setLenguaje(String lenguaje) {
+        this.lenguaje = lenguaje;
+    }
+
+    @Override
+    public String mostrarDatos() {
+        return "Desarrollador " + getNombre() + ", lenguaje: " + lenguaje + ", sueldo: " + getSueldo();
+    }
+}
+Gerente.javaGerente.javaGerente.java
+
+public class Gerente extends Empleado {
+    private String departamento;
+
+    public Gerente(String nombre, double sueldo, String departamento) {
+        super(nombre, sueldo);
+        this.departamento = departamento;
+    }
+
+    public String getDepartamento() {
+        return departamento;
+    }
+
+    public void setDepartamento(String departamento) {
+        this.departamento = departamento;
+    }
+
+    @Override
+    public String mostrarDatos() {
+        return "Gerente " + getNombre() + ", departamento: " + departamento + ", sueldo: " + getSueldo();
+    }
+}
+
+### **Ejercicio 3 – Polimorfismo (2 puntos)** Empresa.java 
+
+Cree la clase `Empresa` con el siguiente método:
+
+```java
+public void mostrarInformacion(Empleado empleado)
+```
+
+Este método debe **invocar `mostrarDatos()`** del objeto recibido y mostrar el resultado.
+
+Demuestre en el `main` que se aplica el **polimorfismo** llamando al método con objetos de tipo `Desarrollador` y `Gerente`.
+
+### **Ejercicio 4 – Ordenamiento (2 puntos)** Empresa.java
+
+Implemente en la clase `Empresa` un método:
+
+```java
+public void ordenarPorSueldo(Empleado[] empleados)
+```
+
+El método debe **ordenar los empleados por sueldo de forma DESCENDENTE** (de mayor a menor).
+
+```java
+for (int i = 0; i < empleados.length - 1; i++) {
+    for (int j = 0; j < empleados.length - 1 - i; j++) {
+        if (empleados[j].getSueldo() > empleados[j + 1].getSueldo()) {
+            Empleado aux = empleados[j];
+            empleados[j] = empleados[j + 1];
+            empleados[j + 1] = aux;
+        }
+    }
+}
+```
+
+### **Ejercicio 5 – Búsqueda (2 puntos)** Empresa.java
+
+Implemente un método en la clase `Empresa` para **buscar un empleado por nombre** (búsqueda lineal):
+
+```java
+public Empleado buscarPorNombre(Empleado[] empleados, String nombreBuscado)
+```
+
+El método debe recorrer el arreglo y devolver el objeto `Empleado` correspondiente si lo encuentra, o lanzar un mensaje si no existe.
+
+public class Empresa {
+
+    // Ejercicio 3 – Polimorfismo
+    public void mostrarInformacion(Empleado empleado) {
+        System.out.println(empleado.mostrarDatos());
+    }
+
+    // Ejercicio 4 – Ordenamiento por sueldo (descendente)
+    public void ordenarPorSueldo(Empleado[] empleados) {
+        for (int i = 0; i < empleados.length - 1; i++) {
+            for (int j = 0; j < empleados.length - 1 - i; j++) {
+                if (empleados[j].getSueldo() < empleados[j + 1].getSueldo()) {
+                    Empleado aux = empleados[j];
+                    empleados[j] = empleados[j + 1];
+                    empleados[j + 1] = aux;
+                }
+            }
+        }
+    }
+
+    // Ejercicio 5 – Búsqueda por nombre
+    public Empleado buscarPorNombre(Empleado[] empleados, String nombreBuscado) {
+        for (Empleado e : empleados) {
+            if (e.getNombre().equalsIgnoreCase(nombreBuscado)) {
+                return e;
+            }
+        }
+        System.out.println("Empleado no encontrado: " + nombreBuscado);
+        return null;
+    }
+}
+
+Main.java Main.java Main.java Main.java
+
+public class Main {
+    public static void main(String[] args) {
+        Empresa empresa = new Empresa();
+
+        Empleado e1 = new Desarrollador("Ana", 250000, "Java");
+        Empleado e2 = new Gerente("Luis", 300000, "Ventas");
+        Empleado e3 = new Desarrollador("Marta", 280000, "Python");
+
+        Empleado[] lista = { e1, e2, e3 };
+
+        System.out.println("=== Mostrar información (Polimorfismo) ===");
+        empresa.mostrarInformacion(e1);
+        empresa.mostrarInformacion(e2);
+        empresa.mostrarInformacion(e3);
+
+        System.out.println("\n=== Ordenar por sueldo (descendente) ===");
+        empresa.ordenarPorSueldo(lista);
+        for (Empleado e : lista) {
+            System.out.println(e.mostrarDatos());
+        }
+
+        System.out.println("\n=== Búsqueda por nombre ===");
+        Empleado encontrado = empresa.buscarPorNombre(lista, "Marta");
+        if (encontrado != null) {
+            System.out.println("Empleado encontrado: " + encontrado.mostrarDatos());
+        }
+    }
+}
+
+
+
